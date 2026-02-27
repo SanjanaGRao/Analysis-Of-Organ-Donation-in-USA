@@ -1,0 +1,29 @@
+---
+title: "Project-Statistical Analysis"
+output:
+  word_document: default
+  pdf_document: default
+date: "2024-04-19"
+---
+
+```{r}
+#Confidence Interval for mean using using T distribution
+NoOfDonors<-c(360,144,689,131,962,2123,1950,108,63)
+t.test(NoOfDonors, alternative = "two.sided", mu=725.556, conf.level=0.95)
+```
+```{r}
+#CI for checking diff between 2 sample means
+NoOfDonorsInNortheast<-c(360,144,689,131,962,2123,1950,108,63)
+NoOfDonorsInSouth<-c(789,415,217,2623,1335,710,686,663,447,1502,637,596,1214,3511,887,328)
+t.test(NoOfDonorsInNortheast,NoOfDonorsInSouth, alternative = 'two.sided')
+```
+```{r}
+TotalNoOfDonors<-c(230,88,419,81,565,1267,1139,66,38)
+allOrgansDonated<-c(360,144,689,131,962,2123,1950,108,63)
+prop.test(TotalNoOfDonors,allOrgansDonated,alternative= 'two.sided')
+```
+```{r}
+#Confidence Interval for mean using using T distribution for South region
+NoOfDonors<-c(789,415,217,2623,1335,710,686,663,447,1502,637,596,1214,3511,887,328)
+t.test(NoOfDonors, alternative = "two.sided", mu=725.556, conf.level=0.95)
+```
